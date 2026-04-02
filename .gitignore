@@ -1,0 +1,6 @@
+.env
+memory_data/
+qdrant_data/
+__pycache__/
+*.pyc
+.DS_Store
