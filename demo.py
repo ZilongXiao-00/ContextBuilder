@@ -1,15 +1,23 @@
+from dotenv import load_dotenv
+load_dotenv()
 from hello_agents.context import ContextBuilder, ContextConfig
 from hello_agents.tools import MemoryTool, RAGTool
 from hello_agents.core.message import Message
 from datetime import datetime
-from dotenv import load_dotenv
 
-load_dotenv()
+import os
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.getenv("LLM_API_KEY"),
+    base_url=os.getenv("LLM_BASE_URL"),
+)
+
 
 # 1. 初始化工具
 memory_tool = MemoryTool(user_id="user123")
 rag_tool = RAGTool(knowledge_base_path="./knowledge_base")
-
 # 2. 创建 ContextBuilder
 config = ContextConfig(
     max_tokens=3000,
